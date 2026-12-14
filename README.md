@@ -208,3 +208,28 @@ Contributions are welcome! Please see our [Contributing Guidelines](CONTRIBUTING
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 **Disclaimer:** This is an unofficial, third-party tool and is not affiliated with, endorsed, or sponsored by Google.
+
+
+## Multi-Tenant
+
+gemini-mcp-tool supports true multi-tenancy — three isolation modes:
+
+| Mode | Data Isolation | Cost | Use Case |
+|------|---------------|------|----------|
+| **Shared DB** | Row-level (`tenant_id`) | Lowest | SaaS MVP |
+| Schema-per-tenant | Separate Postgres schema | Medium | Most SaaS |
+| DB-per-tenant | Separate database | Highest | Enterprise onboarding |
+
+### Configure
+```yaml
+repo:
+  multi-tenant:
+    enabled: true
+    mode: schema  # shared | schema | database
+```
+
+### Automatic Tenant Resolution
+1. `X-Tenant-Id` HTTP header
+2. JWT `tenant` claim (if authenticated)
+3. Subdomain (`acme.gemini-mcp-tool.example.com` → tenant `acme`)
+4. Default tenant (if no resolution)
