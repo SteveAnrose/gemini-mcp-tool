@@ -241,3 +241,18 @@ Include your OS, version and reproduction steps when reporting bugs.
 ## License
 [![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 > Watch the repo to receive release notifications.
+
+
+## Versioning
+
+gemini-mcp-tool follows [Semantic Versioning](https://semver.org/) 2.0.0.
+
+Given a version **MAJOR.MINOR.PATCH**:
+
+| Bump | When | Example |
+|------|------|---------|
+| MAJOR | Breaking API changes | 1.0.0 → 2.0.0 |
+| MINOR | New features (backward-compatible) | 1.0.0 → 1.1.0 |
+| PATCH | Bug fixes (backward-compatible) | 1.0.0 → 1.0.1 |
+
+Pre-release: `2.0.0-alpha.1`, `2.0.0-beta.2`, `2.0.0-rc.1`
